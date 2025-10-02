@@ -127,23 +127,17 @@
   }
 
   function logout() {
-    // Clear stored password and session data
     localStorage.removeItem("password");
     sessionStorage.clear();
-
-    // Redirect to login page
     window.location.href = "/login";
   }
 </script>
 
-<!-- Floating Header -->
 <div class="floating-header">
   <button
     class="primary left"
-    onclick={() => (window.location.href = "/budgets")}
+    onclick={() => (window.location.href = "/budgets")}>Budgets</button
   >
-    Budgets
-  </button>
   <button class="primary middle" onclick={addProduct}>Add Product</button>
   <button class="primary right" onclick={logout}>Logout</button>
 </div>
@@ -188,14 +182,14 @@
               <input
                 type="number"
                 min="0"
-                step="0.01"
+                step="1"
                 bind:value={p.unit_price}
                 onblur={(e) => onUnitPriceBlur(p, e)}
               />
             </td>
-            <td>{(p.quantity * p.unit_price).toFixed(2)}</td>
+            <td>{(p.quantity * p.unit_price).toFixed(0)}</td>
             <td
-              ><button class="danger" onclick={() => deleteProduct(p)}
+              ><button class="danger small" onclick={() => deleteProduct(p)}
                 >Delete</button
               ></td
             >
@@ -205,9 +199,8 @@
     </table>
   </div>
 
-  <!-- Floating Footer -->
   <div class="floating-footer">
-    <strong>Total: {totalSum.toFixed(2)}</strong>
+    <strong>Total: {totalSum.toFixed(0)}</strong>
   </div>
 {/if}
 
@@ -216,16 +209,39 @@
 {/if}
 
 <style>
-  .floating-footer {
+  .floating-footer,
+  .floating-header {
     position: sticky;
-    bottom: 0;
     z-index: 100;
     background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .floating-footer {
+    bottom: 0;
     padding: 0.75rem 1rem;
     border-top: 1px solid #ccc;
     font-weight: bold;
     text-align: right;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .floating-header {
+    top: 0;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .floating-header button {
+    margin: 0.25rem;
+    flex: 1 1 auto;
+    max-width: 300px;
+  }
+
+  .floating-header button.middle {
+    text-align: center;
   }
 
   .table-wrapper {
@@ -234,47 +250,31 @@
     margin-bottom: 2.5rem;
   }
 
-  /* Make table width scale on mobile */
   table {
     border-collapse: collapse;
     width: 100%;
-    max-width: 100%; /* prevent overflow */
-    table-layout: auto; /* let columns shrink naturally */
+    max-width: 100%;
+    table-layout: auto;
   }
 
-  /* Cells should scale with the table */
   th,
   td {
     border: 1px solid #ddd;
     padding: 0.3rem 0.5rem;
     text-align: left;
-    word-break: break-word; /* wrap long text */
+    word-break: break-word;
   }
 
-  /* Inputs scale to fill their cell but remain usable */
-  input {
-    width: 100%;
-    max-width: 100%;
-    min-width: 50px;
-    box-sizing: border-box;
+  input[type="text"] {
+    width: calc(100% - 10px);
     padding: 0.3rem 0.5rem;
+    box-sizing: border-box;
   }
 
-  /* Optional: make table scroll horizontally on very small screens */
-  @media (max-width: 480px) {
-    table {
-      display: block;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-  }
-
-  /* Make inputs scale with screen width on mobile */
-  @media (max-width: 600px) {
-    input {
-      max-width: 100px; /* reduce max width on small screens */
-      min-width: 50px; /* maintain usability */
-    }
+  input[type="number"] {
+    width: 60px;
+    padding: 0.2rem 0.3rem;
+    box-sizing: border-box;
   }
 
   button {
@@ -289,69 +289,37 @@
     background-color: #4f46e5;
     color: white;
   }
-
   button.primary:hover {
     background-color: #4338ca;
   }
-
   button.danger {
     background-color: #ef4444;
     color: white;
   }
-
   button.danger:hover {
     background-color: #dc2626;
+  }
+  button.danger.small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
   }
 
   .error {
     color: red;
     margin-top: 1rem;
   }
-
   .no-products {
     margin-top: 2rem;
   }
 
-  @media (max-width: 480) {
-    table {
-      font-size: 0.8rem;
-    }
-    th,
-    td {
-      padding: 0.4rem 0.6rem;
-    }
-    button {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.8rem;
-    }
+  @media (max-width: 500px) {
     table {
       display: block;
       overflow-x: auto;
       white-space: nowrap;
     }
-  }
-
-  .floating-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between; /* distribute buttons */
-    padding: 0.5rem 1rem;
-    background: #fff;
-    border-bottom: 1px solid #ccc;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    flex-wrap: wrap; /* allow wrapping on small screens */
-  }
-
-  .floating-header button {
-    margin: 0.25rem;
-    flex: 1 1 auto;
-    max-width: 300px;
-  }
-
-  .floating-header button.middle {
-    text-align: center;
+    input[type="number"] {
+      width: 50px;
+    }
   }
 </style>
